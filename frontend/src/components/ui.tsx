@@ -52,13 +52,15 @@ export function Card({
   className,
   padding = true,
   interactive = false,
+  depth3d = false,
 }: {
   children: ReactNode;
   className?: string;
   padding?: boolean;
   interactive?: boolean;
+  depth3d?: boolean;
 }) {
-  return <div className={cx('card', padding && 'card-pad', interactive && 'card-interactive', className)}>{children}</div>;
+  return <div className={cx('card', padding && 'card-pad', interactive && 'card-interactive', depth3d && 'card-3d', className)}>{children}</div>;
 }
 
 export function CardTitle({ title, subtitle, action, icon }: { title: ReactNode; subtitle?: ReactNode; action?: ReactNode; icon?: ReactNode }) {
@@ -375,7 +377,7 @@ export function StatCard({
     deep: 'bg-brand-deep text-blue-100',
   };
   const body = (
-    <div className={cx('card p-5', to && 'card-interactive')}>
+    <div className={cx('card p-5', to && 'card-3d')}>
       <div className="flex items-start justify-between gap-2">
         <p className="text-[11px] font-semibold tracking-wider text-brand-muted uppercase">{label}</p>
         {icon && (

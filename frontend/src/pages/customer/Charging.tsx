@@ -67,6 +67,16 @@ export default function CustomerCharging() {
   }, [data]);
 
   useEffect(() => {
+    if (!stationId || !station) return;
+    if (chargers.some((c) => c.id === chargerId)) return;
+    const preferred =
+      chargers.find((c) => c.status === 'AVAILABLE' && (c.connectors ?? []).some((x) => x.status === 'AVAILABLE')) ??
+      chargers[0];
+    if (preferred) setChargerId(preferred.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stationId, chargers]);
+
+  useEffect(() => {
     if (!chargerId) return;
     setConnectorId((prev) => (connectors.some((c) => c.id === prev) ? prev : connectors.find((c) => c.status === 'AVAILABLE')?.id ?? connectors[0]?.id ?? ''));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -301,7 +311,7 @@ export default function CustomerCharging() {
                     </Select>
                   </Field>
                   <Field label={`Start SOC: ${startSoc}%`} required hint="Simulated starting charge level">
-                    <input type="range" min={5} max={95} value={startSoc} onChange={(e) => setStartSoc(e.target.value)} className="w-full accent-[#16a36a]" />
+                    <input type="range" min={5} max={95} value={startSoc} onChange={(e) => setStartSoc(e.target.value)} className="w-full accent-[#2563EB]" />
                   </Field>
                 </div>
                 <Button loading={busy} disabled={!charger || !connector || connector.status !== 'AVAILABLE'} onClick={() => void start()} icon={<PlugZap size={15} />}>
@@ -326,15 +336,10 @@ export default function CustomerCharging() {
               </Card>
             )}
             <Card>
-              <CardTitle title="Charging in this demo" icon={<BatteryCharging size={18} />} />
-              <ul className="grid gap-2 text-[13px] leading-relaxed text-brand-muted">
-                {[
-                  'Energy = charger power × simulated duration × efficiency, capped by battery headroom (max ~90% SOC).',
-                  'The invoice uses the charger’s per-kWh price plus an illustrative 18% tax.',
-                  'Payments go through a simulated gateway and produce a downloadable PDF receipt.',
-                  'Connector availability is real database state; a busy connector cannot start another session.',
-                ].map((t) => <li key={t} className="flex items-start gap-2"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-primary" />{t}</li>)}
-              </ul>
+              <CardTitle title="How demo charging works" icon={<BatteryCharging size={18} />} />
+              <p className="text-[13px] leading-relaxed text-brand-muted">
+                Start a session using any available connector. Stopping it calculates kWh delivered, restores connector availability, and creates an invoice (with 18% illustrative tax) payable in 1 click.
+              </p>
             </Card>
           </div>
         </div>

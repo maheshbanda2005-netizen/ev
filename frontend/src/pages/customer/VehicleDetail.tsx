@@ -107,12 +107,12 @@ export default function VehicleDetail() {
       ? Math.round((Number(latestReading.cell_voltage_max) - Number(latestReading.cell_voltage_min)) * 1000)
       : null;
 
-  const runSimulation = async () => {
+  const runSimulation = async (targetScenario: SimScenario = scenario) => {
     if (!battery) return;
     setSimBusy(true);
     try {
-      const res = await post<any>(`/batteries/${battery.id}/simulate`, { scenario });
-      toast.success(`Simulated ${scenario} reading analysed · risk ${res.prediction?.risk_level ?? 'unknown'} (${res.engine}).`);
+      const res = await post<any>(`/batteries/${battery.id}/simulate`, { scenario: targetScenario });
+      toast.success(`Health check complete · risk ${res.prediction?.risk_level ?? 'unknown'} (${res.engine}).`);
       setSimOpen(false);
       await reload(true);
     } catch (err: any) {
@@ -174,9 +174,14 @@ export default function VehicleDetail() {
               <ArrowLeft size={14} /> All vehicles
             </Link>
             {battery && (
-              <Button size="sm" icon={<FlaskConical size={14} />} onClick={() => setSimOpen(true)}>
-                Simulate reading
-              </Button>
+              <>
+                <Button size="sm" loading={simBusy} icon={<Sparkles size={14} />} onClick={() => void runSimulation('normal')}>
+                  Quick health check
+                </Button>
+                <Button size="sm" variant="outline" icon={<FlaskConical size={14} />} onClick={() => setSimOpen(true)}>
+                  Test scenario
+                </Button>
+              </>
             )}
           </>
         }

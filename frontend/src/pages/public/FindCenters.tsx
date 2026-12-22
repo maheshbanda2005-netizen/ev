@@ -123,8 +123,15 @@ export default function FindCenters() {
     <PublicLayout>
       <section className="border-b border-brand-line bg-white">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-          <h1 className="text-2xl font-extrabold tracking-tight text-brand-deep sm:text-3xl">Find a service center</h1>
-          <p className="mt-1.5 text-sm text-brand-muted">Verified EV battery workshops ready for booking.</p>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h1 className="text-2xl font-extrabold tracking-tight text-brand-deep sm:text-3xl">Find a service center</h1>
+              <p className="mt-1.5 text-sm text-brand-muted">Verified EV battery workshops ready for booking.</p>
+            </div>
+            <div className="card-3d hidden h-24 w-44 overflow-hidden sm:block">
+              <img src="/images/ev-service-center.jpg" alt="EV service bay" className="card-3d-img h-full w-full object-cover" />
+            </div>
+          </div>
 
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
             <SearchInput value={q} onChange={setQ} placeholder="Search center, city, or PIN code…" className="flex-1" />

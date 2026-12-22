@@ -45,6 +45,8 @@ const FOR_WHO = [
   {
     icon: UserRound,
     title: 'EV owners',
+    image: '/images/ev-hero-diagnostic.jpg',
+    alt: 'Smart EV battery health diagnostics',
     text: 'Monitor battery health, book repairs, approve quotes, and find chargers.',
     to: '/register',
     cta: 'Create owner account',
@@ -52,6 +54,8 @@ const FOR_WHO = [
   {
     icon: Building2,
     title: 'Service centers',
+    image: '/images/ev-service-center.jpg',
+    alt: 'EV battery service workshop bay',
     text: 'Manage bookings, assign technicians, handle job cards, and send invoices.',
     to: '/register?type=business',
     cta: 'Register workshop',
@@ -59,6 +63,8 @@ const FOR_WHO = [
   {
     icon: PlugZap,
     title: 'Charging operators',
+    image: '/images/ev-fast-charging.jpg',
+    alt: 'EV DC fast charging station',
     text: 'List stations, manage connectors, and monitor simulated charging sessions.',
     to: '/register?type=operator',
     cta: 'List stations',
@@ -111,47 +117,41 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Clean single preview card */}
-          <div className="glass-dark rounded-3xl p-6">
-            <div className="flex items-center justify-between gap-2">
-              <div>
-                <p className="text-xs font-semibold text-blue-200/75">Sample EV summary</p>
-                <p className="mt-0.5 text-lg font-bold">Tata Nexon EV</p>
-              </div>
-              <span className="rounded-full bg-blue-400/20 px-2.5 py-1 text-[11px] font-bold text-blue-100">
-                Demo data
-              </span>
-            </div>
-
-            <div className="mt-6 flex items-center gap-6">
-              <div
-                className="flex h-28 w-28 shrink-0 items-center justify-center rounded-full"
-                style={{
-                  background: 'conic-gradient(#60A5FA 0deg 322deg, rgba(255,255,255,0.14) 322deg 360deg)',
-                }}
-              >
-                <div className="flex h-22 w-22 flex-col items-center justify-center rounded-full bg-brand-deep">
-                  <span className="tabular-nums text-2xl font-extrabold">89%</span>
-                  <span className="text-[10px] text-blue-200/75">SOH</span>
+          {/* Clean 3D visual showcase card */}
+          <div className="glass-dark overflow-hidden rounded-3xl p-5">
+            <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0c1528]">
+              <img
+                src="/images/ev-hero-diagnostic.jpg"
+                alt="3D EV battery health diagnostic visualization"
+                className="aspect-[16/9] w-full object-cover"
+              />
+              <div className="flex items-center justify-between border-t border-white/10 bg-[#14213D]/95 px-4 py-2.5">
+                <div>
+                  <p className="text-[11px] font-semibold text-blue-200/75">Sample EV summary</p>
+                  <p className="text-sm font-bold text-white">Tata Nexon EV</p>
                 </div>
-              </div>
-              <div className="grid flex-1 gap-2 text-sm">
-                <div className="flex justify-between border-b border-white/10 pb-1.5">
-                  <span className="text-blue-100/75">Battery temp</span>
-                  <span className="tabular-nums font-bold">33.8 °C</span>
-                </div>
-                <div className="flex justify-between border-b border-white/10 pb-1.5">
-                  <span className="text-blue-100/75">Charge (SOC)</span>
-                  <span className="tabular-nums font-bold">67%</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-blue-100/75">Status</span>
-                  <span className="font-bold text-[#60A5FA]">Healthy</span>
-                </div>
+                <span className="rounded-full bg-blue-400/20 px-2.5 py-0.5 text-[11px] font-bold text-blue-100">
+                  Demo data
+                </span>
               </div>
             </div>
 
-            <p className="mt-5 rounded-2xl bg-black/20 px-4 py-3 text-xs leading-relaxed text-blue-100/80">
+            <div className="mt-4 grid grid-cols-3 gap-2.5 text-center">
+              <div className="rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2.5">
+                <p className="text-[10px] font-semibold tracking-wide text-blue-200/75 uppercase">SOH Est.</p>
+                <p className="tabular-nums mt-0.5 text-lg font-extrabold text-white">89%</p>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2.5">
+                <p className="text-[10px] font-semibold tracking-wide text-blue-200/75 uppercase">Temp</p>
+                <p className="tabular-nums mt-0.5 text-lg font-extrabold text-white">33.8 °C</p>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2.5">
+                <p className="text-[10px] font-semibold tracking-wide text-blue-200/75 uppercase">Status</p>
+                <p className="mt-0.5 text-lg font-extrabold text-[#60A5FA]">Healthy</p>
+              </div>
+            </div>
+
+            <p className="mt-3.5 rounded-xl bg-black/25 px-3.5 py-2.5 text-[11px] leading-relaxed text-blue-100/80">
               AI insights are decision support, not a certified safety inspection. Always consult a qualified technician for repairs.
             </p>
           </div>
@@ -166,7 +166,7 @@ export default function Home() {
         </div>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {STEPS.map((s) => (
-            <div key={s.title} className="card p-6">
+            <div key={s.title} className="card-3d p-6">
               <span className="inline-flex rounded-2xl bg-brand-primary-50 p-3 text-brand-primary">
                 <s.icon size={22} />
               </span>
@@ -197,15 +197,27 @@ export default function Home() {
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {FOR_WHO.map((item) => (
-              <div key={item.title} className="card flex flex-col p-6">
-                <span className="w-fit rounded-xl bg-brand-primary-50 p-2.5 text-brand-primary">
-                  <item.icon size={20} />
-                </span>
-                <h3 className="mt-4 text-base font-bold text-brand-deep">{item.title}</h3>
-                <p className="mt-1.5 flex-1 text-sm leading-relaxed text-brand-muted">{item.text}</p>
-                <Link to={item.to} className="btn btn-outline btn-sm mt-5 w-fit no-underline">
-                  {item.cta} <ArrowRight size={13} />
-                </Link>
+              <div key={item.title} className="card-3d flex flex-col overflow-hidden">
+                <div className="relative h-44 overflow-hidden border-b border-brand-line bg-brand-bg">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    loading="lazy"
+                    className="card-3d-img h-full w-full object-cover"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-center gap-2.5">
+                    <span className="rounded-xl bg-brand-primary-50 p-2 text-brand-primary">
+                      <item.icon size={18} />
+                    </span>
+                    <h3 className="text-base font-bold text-brand-deep">{item.title}</h3>
+                  </div>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-brand-muted">{item.text}</p>
+                  <Link to={item.to} className="btn btn-outline btn-sm mt-5 w-fit no-underline">
+                    {item.cta} <ArrowRight size={13} />
+                  </Link>
+                </div>
               </div>
             ))}
           </div>

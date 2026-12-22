@@ -152,7 +152,10 @@ export default function Login() {
           </p>
         </div>
 
-        <div className="card bg-[#fbfdfc] p-6 sm:p-8">
+        <div className="card-3d bg-[#fbfdfc] p-6 sm:p-8">
+          <div className="mb-4 hidden overflow-hidden rounded-xl border border-brand-line sm:block">
+            <img src="/images/ev-hero-diagnostic.jpg" alt="EV Care & Charge platform" className="card-3d-img h-28 w-full object-cover" />
+          </div>
           <h2 className="font-display text-lg font-bold text-brand-deep">One-click demo sign in</h2>
           <p className="mt-1 text-sm text-brand-muted">Choose a role to open its workspace immediately.</p>
           <div className="mt-5 grid gap-2.5 sm:grid-cols-2">

@@ -57,6 +57,23 @@ export default function CustomerOverview() {
         }
       />
 
+      {/* Quick-start helper for first-time EV owners with zero vehicles */}
+      {counts.vehicles === 0 && (
+        <Card className="mb-5 border-blue-200 bg-brand-primary-50/70">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="font-display text-sm font-bold text-brand-deep">Get started in 3 quick steps</p>
+              <p className="mt-0.5 text-xs text-brand-muted">
+                1. Add your EV · 2. Run a 1-click battery check · 3. Book a verified service center or charging session.
+              </p>
+            </div>
+            <Link to="/customer/vehicles" className="btn btn-primary btn-sm no-underline">
+              <Plus size={14} /> Add my first EV
+            </Link>
+          </div>
+        </Card>
+      )}
+
       {/* 3 clean summary cards */}
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard label="My EVs" value={counts.vehicles} sub="Manage vehicles & batteries" icon={<Car size={18} />} to="/customer/vehicles" />

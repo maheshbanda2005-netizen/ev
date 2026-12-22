@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Building2, CheckCircle2, Eye, EyeOff, Plus, Trash2, UserRound, Zap } from 'lucide-react';
+import { ArrowRight, Building2, CheckCircle2, ChevronDown, Eye, EyeOff, Plus, Trash2, UserRound, Zap } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useToast } from '../../contexts/ToastContext';
 import { Alert, Badge, Button, Field, Select, TextArea, TextInput, cx } from '../../components/ui';
@@ -40,6 +40,7 @@ export default function Register() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
+  const [showBusinessExtras, setShowBusinessExtras] = useState(false);
 
   const [form, setForm] = useState({
     name: '',
@@ -188,6 +189,7 @@ export default function Register() {
           </ul>
         </div>
 
+        <div>
         <form className="card grid gap-5 p-6 sm:p-8" onSubmit={submit}>
           {error && <Alert tone="danger" title="Check your details">{error}</Alert>}
 
@@ -255,14 +257,9 @@ export default function Register() {
                   ))}
                 </div>
               </Field>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Business / organization name" required>
-                  <TextInput value={form.organizationName} onChange={(e) => set('organizationName', e.target.value)} required minLength={2} placeholder="e.g. VoltGuru EV Care" />
-                </Field>
-                <Field label="GSTIN" hint="Optional in the demo">
-                  <TextInput value={form.gstin} onChange={(e) => set('gstin', e.target.value)} placeholder="36AAACV1234A1Z5" />
-                </Field>
-              </div>
+              <Field label="Business / organization name" required>
+                <TextInput value={form.organizationName} onChange={(e) => set('organizationName', e.target.value)} required minLength={2} placeholder="e.g. VoltGuru EV Care" />
+              </Field>
               <Field label="Street address" required>
                 <TextInput value={form.address} onChange={(e) => set('address', e.target.value)} required placeholder="Building, street, area" />
               </Field>
@@ -277,120 +274,139 @@ export default function Register() {
                   <TextInput value={form.pincode} onChange={(e) => set('pincode', e.target.value)} required placeholder="500081" />
                 </Field>
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Latitude" hint="Optional · used to place you on the map">
-                  <TextInput value={form.lat} onChange={(e) => set('lat', e.target.value)} placeholder="17.4483" inputMode="decimal" />
-                </Field>
-                <Field label="Longitude" hint="Optional">
-                  <TextInput value={form.lng} onChange={(e) => set('lng', e.target.value)} placeholder="78.3915" inputMode="decimal" />
-                </Field>
-              </div>
-              <Field label="Short description">
-                <TextArea value={form.description} onChange={(e) => set('description', e.target.value)} rows={3} maxLength={1000} placeholder="What your business does, certifications, specialties…" />
-              </Field>
-              <Field label="Operating hours">
-                <TextInput value={form.operatingHours} onChange={(e) => set('operatingHours', e.target.value)} placeholder={isCenter ? 'Mon–Sat, 9:00 AM – 7:00 PM' : '24 hours'} />
-              </Field>
 
-              {isCenter ? (
-                <Field label="Services you offer" hint="Leave everything unchecked to start with the platform catalogue.">
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    {(catalog?.service_catalog ?? []).map((s) => (
-                      <label key={s.name} className="flex cursor-pointer items-start gap-2 rounded-xl border border-brand-line px-3 py-2.5 text-sm hover:bg-[#fafcfb]">
-                        <input
-                          type="checkbox"
-                          className="mt-0.5 h-4 w-4 accent-[#2563EB]"
-                          checked={services.includes(s.name)}
-                          onChange={(e) => setServices((prev) => (e.target.checked ? [...prev, s.name] : prev.filter((x) => x !== s.name)))}
-                        />
-                        <span>
-                          <span className="font-semibold text-brand-deep">{s.name}</span>
-                          <span className="ml-1 text-[11px] text-brand-muted">₹{s.base_price.toLocaleString('en-IN')} base</span>
-                        </span>
-                      </label>
-                    ))}
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setShowBusinessExtras((v) => !v)}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-primary-600 hover:text-brand-deep"
+                >
+                  <ChevronDown size={15} className={showBusinessExtras ? 'rotate-180 transition-transform' : 'transition-transform'} />
+                  {showBusinessExtras ? 'Hide optional details (GSTIN, coordinates, hours, services)' : 'Optional details (GSTIN, map coordinates, hours, services)'}
+                </button>
+              </div>
+
+              {showBusinessExtras && (
+                <div className="grid gap-4 rounded-xl border border-brand-line bg-[#fafcfb] p-4">
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <Field label="GSTIN" hint="Optional in the demo">
+                      <TextInput value={form.gstin} onChange={(e) => set('gstin', e.target.value)} placeholder="36AAACV1234A1Z5" />
+                    </Field>
+                    <Field label="Operating hours">
+                      <TextInput value={form.operatingHours} onChange={(e) => set('operatingHours', e.target.value)} placeholder={isCenter ? 'Mon–Sat, 9:00 AM – 7:00 PM' : '24 hours'} />
+                    </Field>
+                    <Field label="Latitude" hint="Optional · map pin">
+                      <TextInput value={form.lat} onChange={(e) => set('lat', e.target.value)} placeholder="17.4483" inputMode="decimal" />
+                    </Field>
+                    <Field label="Longitude" hint="Optional · map pin">
+                      <TextInput value={form.lng} onChange={(e) => set('lng', e.target.value)} placeholder="78.3915" inputMode="decimal" />
+                    </Field>
                   </div>
-                </Field>
-              ) : (
-                <>
-                  <Field label="Amenities">
-                    <div className="flex flex-wrap gap-2">
-                      {amenityOptions.map((a) => (
-                        <label key={a} className={cx('flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold', amenities.includes(a) ? 'border-brand-primary bg-brand-primary-50 text-brand-primary-600' : 'border-brand-line text-brand-muted')}>
-                          <input type="checkbox" className="hidden" checked={amenities.includes(a)} onChange={(e) => setAmenities((prev) => (e.target.checked ? [...prev, a] : prev.filter((x) => x !== a)))} />
-                          {a}
-                        </label>
-                      ))}
-                    </div>
+                  <Field label="Short description">
+                    <TextArea value={form.description} onChange={(e) => set('description', e.target.value)} rows={2} maxLength={1000} placeholder="What your business does, certifications, specialties…" />
                   </Field>
 
-                  <div className="rounded-xl border border-brand-line bg-[#fafcfb] p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div>
-                        <p className="text-sm font-bold text-brand-deep">Chargers (optional)</p>
-                        <p className="text-xs text-brand-muted">You can also add chargers later from your operator dashboard.</p>
+                  {isCenter ? (
+                    <Field label="Services you offer" hint="Default includes the platform catalogue.">
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        {(catalog?.service_catalog ?? []).map((s) => (
+                          <label key={s.name} className="flex cursor-pointer items-start gap-2 rounded-xl border border-brand-line bg-white px-3 py-2.5 text-sm">
+                            <input
+                              type="checkbox"
+                              className="mt-0.5 h-4 w-4 accent-[#2563EB]"
+                              checked={services.includes(s.name)}
+                              onChange={(e) => setServices((prev) => (e.target.checked ? [...prev, s.name] : prev.filter((x) => x !== s.name)))}
+                            />
+                            <span>
+                              <span className="font-semibold text-brand-deep">{s.name}</span>
+                              <span className="ml-1 text-[11px] text-brand-muted">₹{s.base_price.toLocaleString('en-IN')} base</span>
+                            </span>
+                          </label>
+                        ))}
                       </div>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        icon={<Plus size={14} />}
-                        onClick={() => setChargers((prev) => [...prev, emptyCharger()])}
-                        disabled={chargers.length >= 10}
-                      >
-                        Add charger
-                      </Button>
-                    </div>
-                    {chargers.map((c, i) => (
-                      <div key={i} className="mt-3 grid gap-3 rounded-xl border border-brand-line bg-white p-3 sm:grid-cols-2">
-                        <Field label="Charger name" required>
-                          <TextInput
-                            value={c.name}
-                            onChange={(e) => setChargers((prev) => prev.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))}
-                            placeholder="e.g. DC Fast 01"
-                            required={chargers.length > 0}
-                          />
-                        </Field>
-                        <Field label="Connector type" required>
-                          <Select value={c.connector_type} onChange={(e) => setChargers((prev) => prev.map((x, j) => (j === i ? { ...x, connector_type: e.target.value } : x)))}>
-                            {connectorTypes.map((t) => (
-                              <option key={t} value={t}>{t}</option>
-                            ))}
-                          </Select>
-                        </Field>
-                        <div className="grid grid-cols-2 gap-3">
-                          <Field label="Power (kW)" required>
-                            <TextInput type="number" min={0.5} step="0.1" value={c.power_kw} onChange={(e) => setChargers((prev) => prev.map((x, j) => (j === i ? { ...x, power_kw: e.target.value } : x)))} required />
-                          </Field>
-                          <Field label="Type" required>
-                            <Select value={c.charger_type} onChange={(e) => setChargers((prev) => prev.map((x, j) => (j === i ? { ...x, charger_type: e.target.value as 'AC' | 'DC' } : x)))}>
-                              <option value="AC">AC</option>
-                              <option value="DC">DC</option>
-                            </Select>
-                          </Field>
+                    </Field>
+                  ) : (
+                    <>
+                      <Field label="Amenities">
+                        <div className="flex flex-wrap gap-2">
+                          {amenityOptions.map((a) => (
+                            <label key={a} className={cx('flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold', amenities.includes(a) ? 'border-brand-primary bg-brand-primary-50 text-brand-primary-600' : 'border-brand-line bg-white text-brand-muted')}>
+                              <input type="checkbox" className="hidden" checked={amenities.includes(a)} onChange={(e) => setAmenities((prev) => (e.target.checked ? [...prev, a] : prev.filter((x) => x !== a)))} />
+                              {a}
+                            </label>
+                          ))}
                         </div>
-                        <Field label="Price per kWh (₹)" required>
-                          <TextInput type="number" min={0} step="0.1" value={c.price_per_kwh} onChange={(e) => setChargers((prev) => prev.map((x, j) => (j === i ? { ...x, price_per_kwh: e.target.value } : x)))} required />
-                        </Field>
-                        <div className="flex items-end justify-end sm:col-span-2">
-                          <Button size="sm" variant="ghost" icon={<Trash2 size={13} />} onClick={() => setChargers((prev) => prev.filter((_, j) => j !== i))}>
-                            Remove charger
+                      </Field>
+
+                      <div className="rounded-xl border border-brand-line bg-white p-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div>
+                            <p className="text-sm font-bold text-brand-deep">Chargers (optional)</p>
+                            <p className="text-xs text-brand-muted">You can also add chargers later from your operator dashboard.</p>
+                          </div>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            icon={<Plus size={14} />}
+                            onClick={() => setChargers((prev) => [...prev, emptyCharger()])}
+                            disabled={chargers.length >= 10}
+                          >
+                            Add charger
                           </Button>
                         </div>
+                        {chargers.map((c, i) => (
+                          <div key={i} className="mt-3 grid gap-3 rounded-xl border border-brand-line bg-[#fafcfb] p-3 sm:grid-cols-2">
+                            <Field label="Charger name" required>
+                              <TextInput
+                                value={c.name}
+                                onChange={(e) => setChargers((prev) => prev.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)))}
+                                placeholder="e.g. DC Fast 01"
+                                required={chargers.length > 0}
+                              />
+                            </Field>
+                            <Field label="Connector type" required>
+                              <Select value={c.connector_type} onChange={(e) => setChargers((prev) => prev.map((x, j) => (j === i ? { ...x, connector_type: e.target.value } : x)))}>
+                                {connectorTypes.map((t) => (
+                                  <option key={t} value={t}>{t}</option>
+                                ))}
+                              </Select>
+                            </Field>
+                            <div className="grid grid-cols-2 gap-3">
+                              <Field label="Power (kW)" required>
+                                <TextInput type="number" min={0.5} step="0.1" value={c.power_kw} onChange={(e) => setChargers((prev) => prev.map((x, j) => (j === i ? { ...x, power_kw: e.target.value } : x)))} required />
+                              </Field>
+                              <Field label="Type" required>
+                                <Select value={c.charger_type} onChange={(e) => setChargers((prev) => prev.map((x, j) => (j === i ? { ...x, charger_type: e.target.value as 'AC' | 'DC' } : x)))}>
+                                  <option value="AC">AC</option>
+                                  <option value="DC">DC</option>
+                                </Select>
+                              </Field>
+                            </div>
+                            <Field label="Price per kWh (₹)" required>
+                              <TextInput type="number" min={0} step="0.1" value={c.price_per_kwh} onChange={(e) => setChargers((prev) => prev.map((x, j) => (j === i ? { ...x, price_per_kwh: e.target.value } : x)))} required />
+                            </Field>
+                            <div className="flex items-end justify-end sm:col-span-2">
+                              <Button size="sm" variant="ghost" icon={<Trash2 size={13} />} onClick={() => setChargers((prev) => prev.filter((_, j) => j !== i))}>
+                                Remove charger
+                              </Button>
+                            </div>
+                          </div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
-                </>
+                    </>
+                  )}
+                </div>
               )}
 
               <Alert tone="info" title="What happens after you register">
-                Your account is created immediately, but your business starts in <strong>pending verification</strong>. You can explore your workspace in read-only mode until a platform admin approves it. {isCenter ? 'Your center becomes publicly bookable after approval.' : 'Each charging station also needs separate approval.'}
+                Your business starts in <strong>pending verification</strong> so you can explore the workspace until a platform admin approves it.
               </Alert>
             </>
           )}
 
           <div className="flex flex-col-reverse items-center justify-between gap-3 border-t border-brand-line pt-5 sm:flex-row">
             <p className="text-[11px] leading-relaxed text-brand-muted">
-              By continuing you agree this is a demonstration platform. Do not enter real payment card data.
+              Demonstration platform — do not enter real payment card data.
             </p>
             <Button type="submit" loading={busy} size="lg" icon={<ArrowRight size={16} />} className="w-full sm:w-auto">
               {isBusiness ? 'Register business' : 'Create my account'}
@@ -398,8 +414,9 @@ export default function Register() {
           </div>
         </form>
 
-        <div className="mt-5 flex items-center justify-center gap-2 text-xs text-brand-muted">
+        <div className="mt-4 flex items-center justify-center gap-2 text-xs text-brand-muted">
           <CheckCircle2 size={14} className="text-brand-primary" /> Demo accounts are seeded for every role on the sign-in page.
+        </div>
         </div>
       </main>
     </div>

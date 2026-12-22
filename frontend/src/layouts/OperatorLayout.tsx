@@ -6,9 +6,9 @@ const nav: NavItem[] = [
   { to: '/operator', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/operator/stations', label: 'Stations & chargers', icon: Building2 },
   { to: '/operator/sessions', label: 'Charging sessions', icon: PlugZap },
-  { to: '/operator/reports', label: 'Reports', icon: BarChart3 },
-  { to: '/operator/settings', label: 'Business settings', icon: Settings },
-  { to: '/operator/profile', label: 'Profile & security', icon: UserRound },
+  { to: '/operator/reports', label: 'Reports', icon: BarChart3, secondary: true },
+  { to: '/operator/settings', label: 'Business settings', icon: Settings, secondary: true },
+  { to: '/operator/profile', label: 'Profile & security', icon: UserRound, secondary: true },
 ];
 
 export default function OperatorLayout() {
