@@ -302,14 +302,14 @@ export function DashboardLayout({
         className={cx(
           'flex items-center gap-3 rounded-[10px] px-2.5 py-2 text-[13.5px] font-medium transition-colors duration-150 no-underline',
           active
-            ? 'bg-white font-semibold text-slate-900 shadow-xs ring-1 ring-blue-200/90'
-            : 'text-slate-600 hover:bg-blue-100/70 hover:text-slate-900',
+            ? 'bg-white/[0.1] font-semibold text-white'
+            : 'text-blue-100/75 hover:bg-white/[0.06] hover:text-white',
         )}
       >
         <span
           className={cx(
             'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-150',
-            active ? 'bg-blue-100 text-blue-600' : 'text-slate-500',
+            active ? 'bg-[#2563EB] text-white shadow-xs' : 'text-blue-200/75',
           )}
           aria-hidden="true"
         >
@@ -320,7 +320,7 @@ export function DashboardLayout({
           <span
             className={cx(
               'tabular-nums rounded-full px-1.5 py-0.5 text-[10px] font-bold',
-              active ? 'bg-blue-600 text-white' : 'bg-amber-100 text-amber-800',
+              active ? 'bg-white/20 text-white' : 'bg-amber-400/20 text-amber-200',
             )}
           >
             {item.badge}
@@ -331,18 +331,18 @@ export function DashboardLayout({
   };
 
   const sidebar = (
-    <div className="flex h-full flex-col border-r border-blue-200/80 bg-[#eff6ff] text-slate-900">
-      <div className="flex h-16 items-center justify-between border-b border-blue-200/80 px-5">
-        <Logo />
-        <button className="rounded-lg p-1.5 text-slate-600 hover:bg-blue-100/70 hover:text-slate-900 lg:hidden" onClick={() => setDrawer(false)} aria-label="Close navigation menu" title="Close menu">
+    <div className="flex h-full flex-col border-r border-white/10 bg-[#14213D] text-white">
+      <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
+        <Logo dark />
+        <button className="rounded-lg p-1.5 text-blue-100/75 hover:bg-white/10 hover:text-white lg:hidden" onClick={() => setDrawer(false)} aria-label="Close navigation menu" title="Close menu">
           <X size={20} />
         </button>
       </div>
-      <div className="border-b border-blue-200/80 px-5 py-3.5">
-        <p className="text-[11px] font-semibold tracking-wider text-blue-700/85 uppercase">{roleLabel(me.user.role)}</p>
-        <p className="mt-0.5 truncate text-sm font-bold text-brand-deep">{me.organization?.name ?? me.center?.name ?? me.user.name}</p>
+      <div className="border-b border-white/10 px-5 py-3.5">
+        <p className="text-[11px] font-semibold tracking-wider text-blue-200/80 uppercase">{roleLabel(me.user.role)}</p>
+        <p className="mt-0.5 truncate text-sm font-bold text-white">{me.organization?.name ?? me.center?.name ?? me.user.name}</p>
         {me.organization && me.organization.status !== 'APPROVED' && (
-          <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
+          <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-amber-400/25 bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200">
             <span className="h-1.5 w-1.5 rounded-full bg-current" />
             {me.organization.status === 'PENDING' ? 'Verification pending' : 'Not approved'}
           </span>
@@ -355,7 +355,7 @@ export function DashboardLayout({
             <button
               type="button"
               onClick={() => setShowMore((v) => !v)}
-              className="flex w-full items-center justify-between rounded-[10px] px-3 py-2 text-xs font-semibold text-slate-600 transition-colors hover:bg-blue-100/70 hover:text-slate-900"
+              className="flex w-full items-center justify-between rounded-[10px] px-3 py-2 text-xs font-semibold text-blue-100/75 transition-colors hover:bg-white/[0.06] hover:text-white"
             >
               <span>More tools ({secondaryItems.length})</span>
               <ChevronDown size={16} className={cx('transition-transform duration-150', showMore && 'rotate-180')} />
@@ -364,15 +364,15 @@ export function DashboardLayout({
           </div>
         )}
       </nav>
-      <div className="border-t border-blue-200/80 p-3">
-        <div className="flex items-center gap-2.5 rounded-xl border border-blue-200/80 bg-white/90 p-2.5">
+      <div className="border-t border-white/10 p-3">
+        <div className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.06] p-2.5">
           <Link to={profileTo} className="flex min-w-0 flex-1 items-center gap-2.5 no-underline">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700 ring-1 ring-blue-200">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#2563EB]/30 text-xs font-bold text-blue-100 ring-1 ring-white/15">
               {initials(me.user.name)}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-semibold text-slate-900">{me.user.name}</span>
-              <span className="font-mono block truncate text-[11px] text-slate-500">{me.user.email}</span>
+              <span className="block truncate text-sm font-semibold text-white">{me.user.name}</span>
+              <span className="font-mono block truncate text-[11px] text-blue-100/65">{me.user.email}</span>
             </span>
           </Link>
           <button
@@ -380,7 +380,7 @@ export function DashboardLayout({
               logout();
               navigate('/login');
             }}
-            className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600"
+            className="rounded-lg p-1.5 text-blue-100/70 transition-colors hover:bg-white/10 hover:text-white"
             title="Sign out"
             aria-label="Sign out"
           >
@@ -388,7 +388,7 @@ export function DashboardLayout({
           </button>
         </div>
         <button
-          className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg py-1.5 text-[11px] font-medium text-slate-600 transition-colors hover:bg-blue-100/70 hover:text-slate-900"
+          className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg py-1.5 text-[11px] font-medium text-blue-100/65 transition-colors hover:bg-white/[0.06] hover:text-white"
           onClick={() => navigate('/')}
         >
           <ArrowLeft size={14} /> Back to public website
