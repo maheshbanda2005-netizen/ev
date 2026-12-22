@@ -78,13 +78,13 @@ export default function Home() {
       <section className="hero-grid bg-brand-deep text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:py-20">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-300/10 px-3 py-1 text-xs font-semibold text-emerald-100">
-              <Sparkles size={13} className="text-[#2ED08A]" /> EV Care &amp; Charge
+            <span className="inline-flex items-center gap-2 rounded-full border border-blue-300/25 bg-blue-400/15 px-3 py-1 text-xs font-semibold text-blue-100">
+              <Sparkles size={13} className="text-[#60A5FA]" /> EV Care &amp; Charge
             </span>
             <h1 className="text-balance mt-5 text-4xl leading-tight font-extrabold tracking-tight sm:text-5xl">
               Simple EV battery care &amp; charging in one place.
             </h1>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-emerald-50/80">
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-blue-100/85">
               Check your battery health, book verified service centers, and find nearby charging stations — without the complexity.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -98,15 +98,15 @@ export default function Home() {
                 Try live demo
               </Link>
             </div>
-            <div className="mt-6 flex flex-wrap gap-5 text-xs text-emerald-100/70">
+            <div className="mt-6 flex flex-wrap gap-5 text-xs text-blue-100/75">
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#2ED08A]" /> {stats ? `${stats.service_centers} verified centers` : 'Verified centers'}
+                <CheckCircle2 size={14} className="text-[#60A5FA]" /> {stats ? `${stats.service_centers} verified centers` : 'Verified centers'}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#2ED08A]" /> {stats ? `${stats.charging_stations} charging stations` : 'Charging map'}
+                <CheckCircle2 size={14} className="text-[#60A5FA]" /> {stats ? `${stats.charging_stations} charging stations` : 'Charging map'}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#2ED08A]" /> Demo data &amp; simulated billing
+                <CheckCircle2 size={14} className="text-[#60A5FA]" /> Demo data &amp; simulated billing
               </span>
             </div>
           </div>
@@ -115,10 +115,10 @@ export default function Home() {
           <div className="glass-dark rounded-3xl p-6">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <p className="text-xs font-semibold text-emerald-200/70">Sample EV summary</p>
+                <p className="text-xs font-semibold text-blue-200/75">Sample EV summary</p>
                 <p className="mt-0.5 text-lg font-bold">Tata Nexon EV</p>
               </div>
-              <span className="rounded-full bg-emerald-400/15 px-2.5 py-1 text-[11px] font-bold text-emerald-200">
+              <span className="rounded-full bg-blue-400/20 px-2.5 py-1 text-[11px] font-bold text-blue-100">
                 Demo data
               </span>
             </div>
@@ -127,31 +127,31 @@ export default function Home() {
               <div
                 className="flex h-28 w-28 shrink-0 items-center justify-center rounded-full"
                 style={{
-                  background: 'conic-gradient(#2ED08A 0deg 322deg, rgba(255,255,255,0.14) 322deg 360deg)',
+                  background: 'conic-gradient(#60A5FA 0deg 322deg, rgba(255,255,255,0.14) 322deg 360deg)',
                 }}
               >
                 <div className="flex h-22 w-22 flex-col items-center justify-center rounded-full bg-brand-deep">
                   <span className="tabular-nums text-2xl font-extrabold">89%</span>
-                  <span className="text-[10px] text-emerald-200/70">SOH</span>
+                  <span className="text-[10px] text-blue-200/75">SOH</span>
                 </div>
               </div>
               <div className="grid flex-1 gap-2 text-sm">
                 <div className="flex justify-between border-b border-white/10 pb-1.5">
-                  <span className="text-emerald-100/70">Battery temp</span>
+                  <span className="text-blue-100/75">Battery temp</span>
                   <span className="tabular-nums font-bold">33.8 °C</span>
                 </div>
                 <div className="flex justify-between border-b border-white/10 pb-1.5">
-                  <span className="text-emerald-100/70">Charge (SOC)</span>
+                  <span className="text-blue-100/75">Charge (SOC)</span>
                   <span className="tabular-nums font-bold">67%</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-emerald-100/70">Status</span>
-                  <span className="font-bold text-[#2ED08A]">Healthy</span>
+                  <span className="text-blue-100/75">Status</span>
+                  <span className="font-bold text-[#60A5FA]">Healthy</span>
                 </div>
               </div>
             </div>
 
-            <p className="mt-5 rounded-2xl bg-black/20 px-4 py-3 text-xs leading-relaxed text-emerald-50/80">
+            <p className="mt-5 rounded-2xl bg-black/20 px-4 py-3 text-xs leading-relaxed text-blue-100/80">
               AI insights are decision support, not a certified safety inspection. Always consult a qualified technician for repairs.
             </p>
           </div>

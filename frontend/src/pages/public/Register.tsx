@@ -299,7 +299,7 @@ export default function Register() {
                       <label key={s.name} className="flex cursor-pointer items-start gap-2 rounded-xl border border-brand-line px-3 py-2.5 text-sm hover:bg-[#fafcfb]">
                         <input
                           type="checkbox"
-                          className="mt-0.5 h-4 w-4 accent-[#16a36a]"
+                          className="mt-0.5 h-4 w-4 accent-[#2563EB]"
                           checked={services.includes(s.name)}
                           onChange={(e) => setServices((prev) => (e.target.checked ? [...prev, s.name] : prev.filter((x) => x !== s.name)))}
                         />

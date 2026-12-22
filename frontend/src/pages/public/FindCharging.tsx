@@ -89,7 +89,7 @@ export default function FindCharging() {
               {connectorTypes.map((c) => <option key={c} value={c}>{c}</option>)}
             </Select>
             <label className="flex h-[40px] cursor-pointer items-center gap-2 rounded-xl border border-brand-line bg-white px-3 text-xs font-semibold text-brand-deep">
-              <input type="checkbox" checked={availableOnly} onChange={(e) => setAvailableOnly(e.target.checked)} className="h-4 w-4 accent-[#16a36a]" />
+              <input type="checkbox" checked={availableOnly} onChange={(e) => setAvailableOnly(e.target.checked)} className="h-4 w-4 accent-[#2563EB]" />
               Available
             </label>
             <div className="flex rounded-xl border border-brand-line bg-[#f7faf8] p-1">

@@ -328,7 +328,7 @@ export default function TechJobDetail() {
                   <label className="flex items-start gap-2.5">
                     <input
                       type="checkbox"
-                      className="mt-0.5 h-4 w-4 accent-[#16a36a]"
+                      className="mt-0.5 h-4 w-4 accent-[#2563EB]"
                       checked={c.checked}
                       disabled={closed}
                       onChange={(e) => setChecklist((prev) => prev.map((x, j) => (j === i ? { ...x, checked: e.target.checked } : x)))}

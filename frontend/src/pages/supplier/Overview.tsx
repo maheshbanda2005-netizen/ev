@@ -78,8 +78,8 @@ export default function SupplierOverview() {
           </Card>
 
           <Card className="bg-brand-deep text-white">
-            <p className="text-[11px] font-bold tracking-wide text-emerald-200/70 uppercase">Supplier notes</p>
-            <ul className="mt-2 grid gap-1.5 text-[12px] leading-relaxed text-emerald-50/80">
+            <p className="text-[11px] font-bold tracking-wide text-blue-200/80 uppercase">Supplier notes</p>
+            <ul className="mt-2 grid gap-1.5 text-[12px] leading-relaxed text-blue-100/85">
               <li>• Stock is reduced automatically when a customer orders.</li>
               <li>• Cancelling an order restores stock.</li>
               <li>• Products with order history can only be made inactive.</li>

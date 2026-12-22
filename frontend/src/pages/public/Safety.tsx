@@ -99,7 +99,7 @@ export default function Safety() {
 
           <Card className="bg-brand-deep text-white">
             <h2 className="text-base font-bold">What to remember about the AI</h2>
-            <p className="mt-2 text-sm leading-relaxed text-emerald-50/78">
+            <p className="mt-2 text-sm leading-relaxed text-blue-100/80">
               The SOH, degradation, anomaly and maintenance outputs on this platform are advisory decision-support estimates produced by demo models trained on synthetic data. They are not a certified battery safety inspection and must never be the only basis for safety, repair or warranty decisions.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">

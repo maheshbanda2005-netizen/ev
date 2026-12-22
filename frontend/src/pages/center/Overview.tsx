@@ -163,7 +163,7 @@ export default function CenterOverview() {
           </Card>
 
           <Card className="bg-brand-deep text-white">
-            <p className="text-[11px] font-bold tracking-wide text-emerald-200/70 uppercase">Quick actions</p>
+            <p className="text-[11px] font-bold tracking-wide text-blue-200/80 uppercase">Quick actions</p>
             <div className="mt-2 grid gap-1.5">
               {[
                 { to: '/center/requests', label: 'Accept & assign service requests', icon: CalendarClock },
@@ -171,7 +171,7 @@ export default function CenterOverview() {
                 { to: '/center/technicians', label: 'Manage technicians', icon: Users },
                 { to: '/center/invoices', label: 'Generate an invoice', icon: IndianRupee },
               ].map((a) => (
-                <Link key={a.to} to={a.to} className="flex items-center gap-2 rounded-lg bg-white/[0.06] px-3 py-2 text-xs font-semibold text-emerald-50/85 no-underline hover:bg-white/10">
+                <Link key={a.to} to={a.to} className="flex items-center gap-2 rounded-lg bg-white/[0.08] px-3 py-2 text-xs font-semibold text-blue-100/90 no-underline hover:bg-white/15">
                   <a.icon size={13} /> {a.label}
                 </Link>
               ))}

@@ -5,31 +5,31 @@
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-display: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --color-brand-deep: #0f172a;
-  --color-brand-deep-700: #1e293b;
-  --color-brand-deep-900: #020617;
-  --color-brand-primary: #059669;
-  --color-brand-primary-600: #047857;
-  --color-brand-primary-50: #ecfdf5;
-  --color-brand-mint: #10b981;
-  --color-brand-bg: #f8fafc;
+  --color-brand-deep: #14213d;
+  --color-brand-deep-700: #1e325c;
+  --color-brand-deep-900: #0c1528;
+  --color-brand-primary: #2563eb;
+  --color-brand-primary-600: #1d4ed8;
+  --color-brand-primary-50: #eff6ff;
+  --color-brand-mint: #60a5fa;
+  --color-brand-bg: #f5f7fb;
   --color-brand-surface: #ffffff;
-  --color-brand-ink: #0f172a;
-  --color-brand-muted: #64748b;
+  --color-brand-ink: #14213d;
+  --color-brand-muted: #5a6782;
   --color-brand-line: #e2e8f0;
 }
 
 :root {
-  --deep: #0f172a;
-  --deep-700: #1e293b;
-  --deep-900: #020617;
-  --primary: #059669;
-  --primary-600: #047857;
-  --primary-50: #ecfdf5;
-  --mint: #10b981;
-  --bg: #f8fafc;
-  --ink: #0f172a;
-  --muted: #64748b;
+  --deep: #14213d;
+  --deep-700: #1e325c;
+  --deep-900: #0c1528;
+  --primary: #2563eb;
+  --primary-600: #1d4ed8;
+  --primary-50: #eff6ff;
+  --mint: #60a5fa;
+  --bg: #f5f7fb;
+  --ink: #14213d;
+  --muted: #5a6782;
   --line: #e2e8f0;
   --amber: #d97706;
   --red: #dc2626;
@@ -79,8 +79,8 @@ svg.lucide {
 }
 
 ::selection {
-  background: #b9efd6;
-  color: #0f2a24;
+  background: #dbeafe;
+  color: #14213d;
 }
 
 /* Subtle custom scrollbars for panels and drawers */
@@ -122,10 +122,10 @@ svg.lucide {
 }
 
 .card-interactive:hover {
-  border-color: #c3d5cd;
+  border-color: #bfdbfe;
   box-shadow:
-    0 4px 12px -2px rgba(17, 36, 31, 0.07),
-    0 8px 20px -8px rgba(17, 36, 31, 0.1);
+    0 4px 12px -2px rgba(20, 33, 61, 0.07),
+    0 8px 20px -8px rgba(37, 99, 235, 0.14);
 }
 
 .card-pad {
@@ -160,7 +160,7 @@ svg.lucide {
   user-select: none;
 }
 .btn:focus-visible {
-  outline: 3px solid rgba(22, 163, 106, 0.3);
+  outline: 3px solid rgba(37, 99, 235, 0.3);
   outline-offset: 2px;
 }
 .btn:disabled {
@@ -170,11 +170,11 @@ svg.lucide {
 .btn-primary {
   background-color: var(--primary);
   color: #ffffff;
-  box-shadow: 0 1px 2px rgba(17, 36, 31, 0.08);
+  box-shadow: 0 1px 2px rgba(20, 33, 61, 0.1);
 }
 .btn-primary:hover:not(:disabled) {
   background-color: var(--primary-600);
-  box-shadow: 0 2px 6px rgba(22, 163, 106, 0.25);
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
 }
 .btn-dark {
   background-color: var(--deep);
@@ -320,9 +320,9 @@ svg.lucide {
   border-color: #d9e3df;
 }
 .badge-deep {
-  background: #0f172a;
-  color: #f1f5f9;
-  border-color: #0f172a;
+  background: #14213d;
+  color: #eff6ff;
+  border-color: #14213d;
 }
 
 .data-table {
@@ -368,7 +368,7 @@ svg.lucide {
   top: 0.35rem;
   bottom: 0.35rem;
   width: 2px;
-  background: linear-gradient(180deg, #b6dccb 0%, #dde8e3 100%);
+  background: linear-gradient(180deg, #93c5fd 0%, #dbeafe 100%);
 }
 .timeline-item {
   position: relative;
@@ -386,7 +386,7 @@ svg.lucide {
   border-radius: 999px;
   border: 2px solid #ffffff;
   background: var(--primary);
-  box-shadow: 0 0 0 3px #d2efe2;
+  box-shadow: 0 0 0 3px #dbeafe;
 }
 .timeline-dot.muted {
   background: #9fb0aa;

@@ -94,11 +94,11 @@ export default function HowItWorks() {
     <PublicLayout>
       <section className="hero-grid bg-brand-deep text-white">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
-          <Badge tone="green" className="!border-emerald-300/25 !bg-emerald-300/10 !text-emerald-100"><BrainCircuit size={12} /> How the battery AI works</Badge>
+          <Badge tone="blue" className="!border-blue-300/30 !bg-blue-400/15 !text-blue-100"><BrainCircuit size={12} /> How the battery AI works</Badge>
           <h1 className="text-balance mt-4 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
             Four models, one honest answer — with the receipts to show how it was produced
           </h1>
-          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-emerald-50/80 sm:text-base">
+          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-blue-100/80 sm:text-base">
             EV Care &amp; Charge uses a Python FastAPI model service with scikit-learn models trained on a synthetic, physics-inspired dataset. Every prediction stores the model version, data source and an explanation — and every report is a snapshot you can download as a PDF.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">

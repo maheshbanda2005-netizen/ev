@@ -92,7 +92,7 @@ export function AssistantDrawer() {
         className="fixed right-5 bottom-5 z-40 inline-flex items-center gap-2 rounded-full bg-brand-deep px-4 py-3 text-sm font-bold text-white shadow-xl ring-1 ring-white/15 transition hover:bg-brand-deep-700"
         aria-label="Open EV Care Assistant"
       >
-        <Sparkles size={16} className="text-[#2ED08A]" />
+        <Sparkles size={16} className="text-[#60A5FA]" />
         <span className="hidden sm:inline">Care Assistant</span>
       </button>
 
@@ -100,25 +100,25 @@ export function AssistantDrawer() {
         <div className="modal-pop fixed right-4 bottom-20 z-50 flex h-[min(560px,76vh)] w-[min(92vw,390px)] flex-col overflow-hidden rounded-2xl border border-brand-line bg-white shadow-2xl">
           <div className="flex items-center justify-between border-b border-brand-line bg-brand-deep px-4 py-3 text-white">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-primary/25 text-[#2ED08A]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-primary/25 text-[#60A5FA]">
                 <Bot size={18} />
               </span>
               <div>
                 <p className="text-sm font-bold">EV Care Assistant</p>
-                <p className="text-[10px] text-emerald-100/70">Demo rule-based guide · safety first</p>
+                <p className="text-[10px] text-blue-100/75">Demo rule-based guide · safety first</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="rounded-lg p-1 text-emerald-100/75 hover:bg-white/10 hover:text-white"
+              className="rounded-lg p-1 text-blue-100/75 hover:bg-white/10 hover:text-white"
               aria-label="Close assistant"
             >
               <X size={17} />
             </button>
           </div>
 
-          <div className="flex-1 space-y-3 overflow-y-auto bg-[#f6f9f7] p-3.5">
+          <div className="flex-1 space-y-3 overflow-y-auto bg-[#f5f7fb] p-3.5">
             {messages.map((m) => (
               <div
                 key={m.id}

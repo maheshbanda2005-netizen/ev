@@ -172,7 +172,7 @@ export default function BookService() {
                   <TextArea rows={2} maxLength={300} required value={form.pickup_address} onChange={(e) => setForm({ ...form, pickup_address: e.target.value })} placeholder="Street, area, landmark, city, PIN code" />
                 </Field>
                 <label className="flex items-center gap-2 text-xs text-brand-muted">
-                  <input type="checkbox" className="h-4 w-4 accent-[#16a36a]" checked={saveAddress} onChange={(e) => setSaveAddress(e.target.checked)} />
+                  <input type="checkbox" className="h-4 w-4 accent-[#2563EB]" checked={saveAddress} onChange={(e) => setSaveAddress(e.target.checked)} />
                   Save this address for future bookings
                 </label>
               </div>
@@ -254,24 +254,24 @@ export default function BookService() {
           <Card className="bg-brand-deep text-white">
             <h3 className="font-display text-base font-bold text-white">Booking summary</h3>
             <dl className="mt-3 grid gap-2.5 text-sm">
-              <div className="flex justify-between gap-3"><dt className="text-emerald-100/75">Center</dt><dd className="max-w-[60%] text-right font-semibold text-white">{center?.name ?? 'Not selected'}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-emerald-100/75">Vehicle</dt><dd className="max-w-[60%] text-right font-semibold text-white">{vehicle ? `${vehicle.brand} ${vehicle.model}` : 'Not selected'}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-emerald-100/75">Service</dt><dd className="max-w-[60%] text-right font-semibold text-white">{service?.name ?? 'Not selected'}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-emerald-100/75">Mode</dt><dd className="max-w-[60%] text-right font-semibold text-white">{form.service_mode.replace('_', ' ')}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-emerald-100/75">Date</dt><dd className="font-mono text-right font-semibold text-white">{form.preferred_date || '—'}</dd></div>
-              <div className="flex justify-between gap-3"><dt className="text-emerald-100/75">Slot</dt><dd className="font-mono text-right font-semibold text-white">{form.time_slot || '—'}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-blue-100/75">Center</dt><dd className="max-w-[60%] text-right font-semibold text-white">{center?.name ?? 'Not selected'}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-blue-100/75">Vehicle</dt><dd className="max-w-[60%] text-right font-semibold text-white">{vehicle ? `${vehicle.brand} ${vehicle.model}` : 'Not selected'}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-blue-100/75">Service</dt><dd className="max-w-[60%] text-right font-semibold text-white">{service?.name ?? 'Not selected'}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-blue-100/75">Mode</dt><dd className="max-w-[60%] text-right font-semibold text-white">{form.service_mode.replace('_', ' ')}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-blue-100/75">Date</dt><dd className="font-mono text-right font-semibold text-white">{form.preferred_date || '—'}</dd></div>
+              <div className="flex justify-between gap-3"><dt className="text-blue-100/75">Slot</dt><dd className="font-mono text-right font-semibold text-white">{form.time_slot || '—'}</dd></div>
             </dl>
             <div className="mt-3 border-t border-white/15 pt-3">
               <div className="flex items-end justify-between">
-                <span className="text-xs text-emerald-100/75">Indicative base price</span>
+                <span className="text-xs text-blue-100/75">Indicative base price</span>
                 <span className="font-mono text-xl font-bold text-white">{service ? inr(service.base_price) : '—'}</span>
               </div>
-              <p className="mt-1 text-[11px] leading-relaxed text-emerald-100/65">Final cost is confirmed after inspection and your approval (illustrative 18% tax may apply).</p>
+              <p className="mt-1 text-[11px] leading-relaxed text-blue-100/65">Final cost is confirmed after inspection and your approval (illustrative 18% tax may apply).</p>
             </div>
             <Button type="submit" size="lg" className="mt-4 w-full" loading={busy} icon={<CheckCircle2 size={18} />}>
               Submit service request
             </Button>
-            <p className="mt-2.5 text-center text-[11px] text-emerald-100/75">
+            <p className="mt-2.5 text-center text-[11px] text-blue-100/75">
               Center confirms slot · One active booking per vehicle
             </p>
           </Card>

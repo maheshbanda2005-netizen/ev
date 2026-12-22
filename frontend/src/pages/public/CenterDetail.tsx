@@ -149,7 +149,7 @@ export default function CenterDetail() {
           </Card>
           <Card className="bg-brand-deep text-white">
             <h3 className="text-base font-bold">How booking works</h3>
-            <ol className="mt-3 space-y-3 text-sm text-emerald-50/80">
+            <ol className="mt-3 space-y-3 text-sm text-blue-100/80">
               {[
                 'Pick your EV, service type, date and time slot.',
                 'The center confirms your appointment and receives the vehicle.',
@@ -157,7 +157,7 @@ export default function CenterDetail() {
                 'You approve the repair, track progress and pay after completion.',
               ].map((t, i) => (
                 <li key={t} className="flex gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-primary/25 text-xs font-bold text-emerald-100">{i + 1}</span>
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-primary/30 text-xs font-bold text-blue-100">{i + 1}</span>
                   <span className="leading-relaxed">{t}</span>
                 </li>
               ))}
@@ -165,7 +165,7 @@ export default function CenterDetail() {
             <Link to={`/customer/book?center=${center.id}`} className="btn btn-primary mt-5 w-full no-underline">
               Start a booking <ArrowRight size={15} />
             </Link>
-            <p className="mt-2.5 text-center text-[11px] text-emerald-100/55">You will be asked to sign in as an EV owner.</p>
+            <p className="mt-2.5 text-center text-[11px] text-blue-100/65">You will be asked to sign in as an EV owner.</p>
           </Card>
         </div>
       </section>

@@ -219,7 +219,7 @@ export default function CenterQuotations() {
           </div>
 
           <label className="flex items-center gap-2 text-sm font-semibold text-brand-deep">
-            <input type="checkbox" className="h-4 w-4 accent-[#16a36a]" checked={form.send} onChange={(e) => setForm({ ...form, send: e.target.checked })} />
+            <input type="checkbox" className="h-4 w-4 accent-[#2563EB]" checked={form.send} onChange={(e) => setForm({ ...form, send: e.target.checked })} />
             Send to the customer immediately (otherwise it stays a draft)
           </label>
         </form>

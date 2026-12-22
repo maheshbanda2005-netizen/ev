@@ -87,7 +87,7 @@ export default function LeafletMap({ markers, height = 380, selectedId, onSelect
     const valid = markers.filter((m) => Number.isFinite(m.lat) && Number.isFinite(m.lng));
     for (const m of valid) {
       const isActive = selectedId ? m.id === selectedId : Boolean(m.active);
-      const bg = isActive ? '#12352d' : TONE_BG[m.tone ?? 'green'] ?? TONE_BG.green;
+      const bg = isActive ? '#14213d' : TONE_BG[m.tone ?? 'blue'] ?? TONE_BG.blue;
       const icon = L.divIcon({
         className: 'ev-map-icon',
         html: `<div class="marker-pin" style="background:${bg};${isActive ? 'transform:scale(1.16);box-shadow:0 0 0 4px rgba(18,53,45,0.22),0 8px 18px rgba(18,53,45,0.42);' : ''}">${escapeHtml(m.pin ?? '•')}</div>`,

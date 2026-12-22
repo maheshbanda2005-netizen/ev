@@ -116,14 +116,14 @@ export default function OperatorOverview() {
           </Card>
 
           <Card className="bg-brand-deep text-white">
-            <p className="text-[11px] font-bold tracking-wide text-emerald-200/70 uppercase">Next steps</p>
+            <p className="text-[11px] font-bold tracking-wide text-blue-200/80 uppercase">Next steps</p>
             <div className="mt-2 grid gap-1.5">
               {[
                 { to: '/operator/stations', label: 'Add chargers and connectors', icon: Zap },
                 { to: '/operator/sessions', label: 'Monitor and stop sessions', icon: PlugZap },
                 { to: '/operator/reports', label: 'Review energy reports', icon: Activity },
               ].map((a) => (
-                <Link key={a.to} to={a.to} className="flex items-center gap-2 rounded-lg bg-white/[0.06] px-3 py-2 text-xs font-semibold text-emerald-50/85 no-underline hover:bg-white/10">
+                <Link key={a.to} to={a.to} className="flex items-center gap-2 rounded-lg bg-white/[0.08] px-3 py-2 text-xs font-semibold text-blue-100/90 no-underline hover:bg-white/15">
                   <a.icon size={13} /> {a.label} <ArrowRight size={11} className="ml-auto" />
                 </Link>
               ))}

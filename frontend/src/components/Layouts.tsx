@@ -47,7 +47,7 @@ export function Logo({ dark = false, compact = false }: { dark?: boolean; compac
   return (
     <Link to="/" className="flex items-center gap-2.5 no-underline">
       <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-brand-deep shadow-sm ring-1 ring-white/10">
-        <Zap size={18} className="text-[#2ED08A]" fill="#2ED08A" />
+        <Zap size={18} className="text-[#60A5FA]" fill="#60A5FA" />
         <span className="absolute -right-0.5 -bottom-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-brand-primary" />
       </span>
       {!compact && (
@@ -55,7 +55,7 @@ export function Logo({ dark = false, compact = false }: { dark?: boolean; compac
           <span className={cx('font-display text-[15px] font-extrabold tracking-tight', dark ? 'text-white' : 'text-brand-deep')}>
             EV Care <span className="text-brand-primary">&amp;</span> Charge
           </span>
-          <span className={cx('mt-1 text-[10px] font-semibold tracking-[0.14em] uppercase', dark ? 'text-emerald-200/70' : 'text-brand-muted')}>
+          <span className={cx('mt-1 text-[10px] font-semibold tracking-[0.14em] uppercase', dark ? 'text-blue-200/75' : 'text-brand-muted')}>
             Smart EV Battery Care
           </span>
         </span>
@@ -339,8 +339,8 @@ export function DashboardLayout({
         </button>
       </div>
       <div className="border-b border-blue-200/80 px-5 py-3.5">
-        <p className="text-[11px] font-semibold tracking-wider text-blue-700/80 uppercase">{roleLabel(me.user.role)}</p>
-        <p className="mt-0.5 truncate text-sm font-bold text-slate-900">{me.organization?.name ?? me.center?.name ?? me.user.name}</p>
+        <p className="text-[11px] font-semibold tracking-wider text-blue-700/85 uppercase">{roleLabel(me.user.role)}</p>
+        <p className="mt-0.5 truncate text-sm font-bold text-brand-deep">{me.organization?.name ?? me.center?.name ?? me.user.name}</p>
         {me.organization && me.organization.status !== 'APPROVED' && (
           <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
             <span className="h-1.5 w-1.5 rounded-full bg-current" />

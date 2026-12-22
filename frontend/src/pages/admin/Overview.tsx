@@ -156,8 +156,8 @@ export default function AdminOverview() {
           </Card>
 
           <Card className="bg-brand-deep text-white">
-            <p className="text-[11px] font-bold tracking-wide text-emerald-200/70 uppercase">Admin cheat-sheet</p>
-            <ul className="mt-2 grid gap-1.5 text-[12px] leading-relaxed text-emerald-50/80">
+            <p className="text-[11px] font-bold tracking-wide text-blue-200/80 uppercase">Admin cheat-sheet</p>
+            <ul className="mt-2 grid gap-1.5 text-[12px] leading-relaxed text-blue-100/85">
               <li>• Approve a business before its stations can be approved.</li>
               <li>• Rejection requires a short reason for the owner.</li>
               <li>• Every decision is written to the audit trail.</li>

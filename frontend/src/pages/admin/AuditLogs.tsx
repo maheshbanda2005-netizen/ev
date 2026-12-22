@@ -118,7 +118,7 @@ export default function AdminAuditLogs() {
             </div>
             <div>
               <p className="text-[10px] font-bold tracking-wide text-brand-muted uppercase">Details / Trace</p>
-              <pre className="mt-1 max-h-[320px] overflow-auto rounded-xl bg-[#0f2a24] p-3 text-[11px] leading-relaxed text-emerald-100">{pretty(detail.details)}</pre>
+              <pre className="mt-1 max-h-[320px] overflow-auto rounded-xl bg-brand-deep p-3 text-[11px] leading-relaxed text-blue-100">{pretty(detail.details)}</pre>
             </div>
           </div>
         )}

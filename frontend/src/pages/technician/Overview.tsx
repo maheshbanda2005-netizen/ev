@@ -93,9 +93,9 @@ export default function TechOverview() {
             </ul>
           </Card>
           <Card className="bg-brand-deep text-white">
-            <p className="text-[11px] font-bold tracking-wide text-emerald-200/70 uppercase">Reminder</p>
+            <p className="text-[11px] font-bold tracking-wide text-blue-200/80 uppercase">Reminder</p>
             <p className="mt-1.5 text-sm font-bold">Battery safety first</p>
-            <p className="mt-1 text-xs leading-relaxed text-emerald-50/75">
+            <p className="mt-1 text-xs leading-relaxed text-blue-100/80">
               AI results are decision support, never a certified diagnosis. If a pack is hot, swollen, smoking or smells unusual, stop work, isolate the area and follow emergency procedures.
             </p>
             <Link to="/safety" className="btn btn-primary btn-sm mt-3 w-full no-underline">Open safety guide</Link>

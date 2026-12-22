@@ -77,8 +77,8 @@ export default function SupportOverview() {
           </Card>
 
           <Card className="bg-brand-deep text-white">
-            <p className="text-[11px] font-bold tracking-wide text-emerald-200/70 uppercase">Support workflow</p>
-            <ol className="mt-2 grid gap-1.5 text-[12px] leading-relaxed text-emerald-50/80">
+            <p className="text-[11px] font-bold tracking-wide text-blue-200/80 uppercase">Support workflow</p>
+            <ol className="mt-2 grid gap-1.5 text-[12px] leading-relaxed text-blue-100/85">
               <li>1. Triage the ticket and set a priority.</li>
               <li>2. Assign it to yourself and set it in review.</li>
               <li>3. Reply to the customer (or add an internal note).</li>

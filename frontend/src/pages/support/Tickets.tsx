@@ -190,7 +190,7 @@ export default function SupportTickets() {
                 <Field label="Priority"><Select value={form.priority} onChange={(e) => setForm({ ...form, priority: e.target.value })}>{['LOW', 'MEDIUM', 'HIGH', 'URGENT'].map((p) => <option key={p} value={p}>{p}</option>)}</Select></Field>
               </div>
               <Field label="Resolution / note" hint="Required to resolve."><TextArea rows={2} maxLength={2000} value={form.resolution} onChange={(e) => setForm({ ...form, resolution: e.target.value })} /></Field>
-              <label className="flex items-center gap-2 text-xs font-semibold text-brand-deep"><input type="checkbox" className="h-4 w-4 accent-[#16a36a]" checked={form.assign} onChange={(e) => setForm({ ...form, assign: e.target.checked })} /> Assign this ticket to me</label>
+              <label className="flex items-center gap-2 text-xs font-semibold text-brand-deep"><input type="checkbox" className="h-4 w-4 accent-[#2563EB]" checked={form.assign} onChange={(e) => setForm({ ...form, assign: e.target.checked })} /> Assign this ticket to me</label>
               <div className="flex justify-end"><Button size="sm" loading={busy} onClick={() => void save()}>Save ticket</Button></div>
             </div>
 
@@ -198,7 +198,7 @@ export default function SupportTickets() {
               <p className="text-sm font-bold text-brand-deep">Reply</p>
               <TextArea rows={3} maxLength={3000} value={reply} onChange={(e) => setReply(e.target.value)} placeholder="Write a response to the customer…" />
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <label className="flex items-center gap-2 text-xs font-semibold text-brand-deep"><input type="checkbox" className="h-4 w-4 accent-[#16a36a]" checked={internal} onChange={(e) => setInternal(e.target.checked)} /> Internal note (not shown to customer)</label>
+                <label className="flex items-center gap-2 text-xs font-semibold text-brand-deep"><input type="checkbox" className="h-4 w-4 accent-[#2563EB]" checked={internal} onChange={(e) => setInternal(e.target.checked)} /> Internal note (not shown to customer)</label>
                 <Button size="sm" loading={busy} disabled={reply.trim().length < 2} icon={<Send size={13} />} onClick={() => void sendReply()}>Send</Button>
               </div>
             </div>

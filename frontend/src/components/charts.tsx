@@ -17,17 +17,17 @@ import {
 } from 'recharts';
 import { cx } from './ui';
 
-const GRID = '#e6eeea';
-const AXIS = '#7a8b85';
+const GRID = '#e6ecf5';
+const AXIS = '#64748b';
 const TOOLTIP_STYLE = {
   borderRadius: 12,
-  border: '1px solid #dde7e2',
-  boxShadow: '0 10px 30px -12px rgba(18,53,45,0.25)',
+  border: '1px solid #dbe4f0',
+  boxShadow: '0 10px 30px -12px rgba(20,33,61,0.2)',
   fontSize: 12,
-  fontFamily: 'Inter, sans-serif',
+  fontFamily: 'Geist, Inter, sans-serif',
 };
 
-export const CHART_COLORS = ['#16a36a', '#2563eb', '#d97706', '#dc2626', '#7c3aed', '#0d9488', '#64748b'];
+export const CHART_COLORS = ['#2563eb', '#16a36a', '#d97706', '#0d9488', '#7c3aed', '#dc2626', '#64748b'];
 
 const SEMANTIC_COLORS: Record<string, string> = {
   low: '#16a36a',

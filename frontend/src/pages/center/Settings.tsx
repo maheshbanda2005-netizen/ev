@@ -176,7 +176,7 @@ export default function CenterSettings() {
                 return (
                   <label key={s.name} className={cx('flex cursor-pointer items-center justify-between gap-2 rounded-xl border px-3 py-2 text-sm', checked ? 'border-brand-primary bg-brand-primary-50/50' : 'border-brand-line')}>
                     <span className="flex items-center gap-2">
-                      <input type="checkbox" className="h-4 w-4 accent-[#16a36a]" checked={checked} onChange={(e) => setServices((prev) => (e.target.checked ? [...prev, s.name] : prev.filter((x) => x !== s.name)))} />
+                      <input type="checkbox" className="h-4 w-4 accent-[#2563EB]" checked={checked} onChange={(e) => setServices((prev) => (e.target.checked ? [...prev, s.name] : prev.filter((x) => x !== s.name)))} />
                       <span className="font-semibold text-brand-deep">{s.name}</span>
                     </span>
                     <span className="text-[11px] text-brand-muted">₹{s.base_price.toLocaleString('en-IN')}</span>

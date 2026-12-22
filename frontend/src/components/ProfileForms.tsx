@@ -160,7 +160,7 @@ export function ProfileForms() {
                   ].map(([key, label]) => (
                     <label key={key} className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-brand-line px-3 py-2 text-sm">
                       <span className="font-medium text-brand-deep">{label}</span>
-                      <input type="checkbox" className="h-4 w-4 accent-[#16a36a]" checked={Boolean(prefs[key])} onChange={(e) => setPrefs({ ...prefs, [key]: e.target.checked })} />
+                      <input type="checkbox" className="h-4 w-4 accent-[#2563EB]" checked={Boolean(prefs[key])} onChange={(e) => setPrefs({ ...prefs, [key]: e.target.checked })} />
                     </label>
                   ))}
                 </div>
@@ -177,7 +177,7 @@ export function ProfileForms() {
                   ].map(([key, label]) => (
                     <label key={key} className="flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-brand-line px-3 py-2 text-sm">
                       <span className="font-medium text-brand-deep">{label}</span>
-                      <input type="checkbox" className="h-4 w-4 accent-[#16a36a]" checked={Boolean(prefs[key])} onChange={(e) => setPrefs({ ...prefs, [key]: e.target.checked })} />
+                      <input type="checkbox" className="h-4 w-4 accent-[#2563EB]" checked={Boolean(prefs[key])} onChange={(e) => setPrefs({ ...prefs, [key]: e.target.checked })} />
                     </label>
                   ))}
                 </div>
